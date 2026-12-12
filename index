@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặng Hải Yến — Conference &amp; Business Interpreter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --slate: #475569;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bilingual Display Control */
+    body.lang-en .vi { display: none !important; }
+    body.lang-vi .en { display: none !important; }
+
+    /* Top Language Bar */
+    .top-banner {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 8px 24px;
+    }
+    .top-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .brand-info strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .brand-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .main-nav a:hover {
+      color: var(--navy);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 24px 64px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--gold);
+      line-height: 1.35;
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--slate);
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    /* Contact Info Row */
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .contact-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .contact-item-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .contact-item-val a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .contact-item-val a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--navy-soft);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--bg-alt);
+    }
+
+    /* Generic Section Layout */
+    .section-block {
+      padding: 64px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block.alt-bg {
+      background-color: var(--bg-alt);
+    }
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-lead {
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    /* Specializations Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .spec-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .spec-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .spec-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .spec-card p {
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* Field Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+    .gallery-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .gallery-media {
+      position: relative;
+      height: 230px;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .gallery-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+    .gallery-fallback span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .gallery-fallback strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .gallery-fallback small {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .gallery-body {
+      padding: 22px;
+      flex: 1;
+    }
+    .gallery-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .gallery-body h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .gallery-body p {
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* Experience & Education Cards */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .exp-card.text-only {
+      grid-template-columns: 1fr;
+    }
+    .exp-thumb {
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .exp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .exp-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .exp-period {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .exp-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+    .exp-bullets {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+    .exp-bullets li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .site-footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 780px) {
+      .hero h1 { font-size: 36px; }
+      .hero-subtitle { font-size: 20px; }
+      .exp-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- Top Language Banner -->
+  <div class="top-banner">
+    <div class="top-banner-inner">
+      <span>Welcome • Chào mừng — Select your preferred viewing language:</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="switchLanguage('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-vi" onclick="switchLanguage('vi')">Tiếng Việt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge">HY</div>
+        <div class="brand-info">
+          <strong>Dang Hai Yen</strong>
+          <span class="en">Simultaneous &amp; Consecutive Interpreter</span>
+          <span class="vi">Phiên dịch viên Song song &amp; Nối tiếp</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="#specializations"><span class="en">Specializations</span><span class="vi">Lĩnh vực</span></a>
+        <a href="#in-action"><span class="en">In Action</span><span class="vi">Hình ảnh Thực tế</span></a>
+        <a href="#experience"><span class="en">Experience &amp; Education</span><span class="vi">Kinh nghiệm &amp; Học vấn</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <span class="en">• Freelance Interpreter • Simultaneous (SI/RSI) • Consecutive (CI)</span>
+        <span class="vi">• Phiên dịch viên Tự do • Song song (SI/RSI) • Nối tiếp (CI)</span>
+      </div>
+
+      <h1>Dang Hai Yen</h1>
+
+      <p class="hero-subtitle en">
+        Bridging Languages, Cultures, and Commerce across Policy, Diplomacy, Healthcare, Legal &amp; International Trade
+      </p>
+      <p class="hero-subtitle vi">
+        Cầu nối Ngôn ngữ, Văn hóa và Thương mại trong Chính sách Công, Ngoại giao, Y tế, Pháp lý &amp; Xuất nhập khẩu
+      </p>
+
+      <p class="hero-desc en">
+        Dedicated conference and freelance interpreter specializing in <strong>Simultaneous (SI/RSI)</strong>, <strong>Consecutive (CI)</strong>, and <strong>Business Escort Interpretation</strong> across Vietnamese, English (C1 / IELTS 7.0), and Chinese (HSK 4). Proven track record in high-level U.S.–Vietnam policy dialogues, cultural press conferences, diplomatic missions, clinical medicine, legal consultations, and cross-border B2B delegations.
+      </p>
+      <p class="hero-desc vi">
+        Phiên dịch viên hội nghị và tự do chuyên về <strong>Phiên dịch Song song (SI/RSI)</strong>, <strong>Nối tiếp (CI)</strong> và <strong>Tháp tùng Doanh nghiệp</strong> với tổ hợp ngôn ngữ Việt – Anh (C1 / IELTS 7.0) và Trung (HSK 4). Kinh nghiệm thực tiễn qua các phiên đối thoại chính sách cấp cao Hoa Kỳ – Việt Nam, họp báo văn hóa, ngoại giao, y khoa lâm sàng, tư vấn pháp lý và đoàn giao thương B2B quốc tế.
+      </p>
+
+      <div class="contact-strip">
+        <div>
+          <div class="contact-item-label">
+            <span class="en">Location &amp; Availability</span>
+            <span class="vi">Khu vực &amp; Hình thức</span>
+          </div>
+          <div class="contact-item-val">
+            <span class="en">Based in Hanoi, Vietnam • Nationwide &amp; Remote</span>
+            <span class="vi">Hà Nội, Việt Nam • Toàn quốc &amp; Trực tuyến</span>
+          </div>
+        </div>
+        <div>
+          <div class="contact-item-label">Phone / Zalo</div>
+          <div class="contact-item-val"><a href="tel:+84334791260">+84 334 791 260</a></div>
+        </div>
+        <div>
+          <div class="contact-item-label">Direct Email</div>
+          <div class="contact-item-val"><a href="mailto:inniedang005@gmail.com">inniedang005@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="mailto:inniedang005@gmail.com" class="btn-primary">
+          <span class="en">Book an Assignment / Email Me</span>
+          <span class="vi">Đặt lịch Phiên dịch / Gửi Email</span>
+        </a>
+        <a href="https://zalo.me/84334791260" target="_blank" rel="noopener" class="btn-secondary">
+          <span class="en">Connect via Zalo (+84 334 791 260)</span>
+          <span class="vi">Liên hệ qua Zalo (+84 334 791 260)</span>
+        </a>
+        <a href="#in-action" class="btn-secondary">
+          <span class="en">View Field Highlights</span>
+          <span class="vi">Xem Hình ảnh Tác nghiệp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specializations Section -->
+  <section id="specializations" class="section-block">
+    <div class="section-inner">
+      <div class="section-kicker">
+        <span class="en">Core Expertise</span>
+        <span class="vi">Lĩnh vực Chuyên sâu</span>
+      </div>
+      <h2 class="section-heading">
+        <span class="en">Specializations</span>
+        <span class="vi">Chuyên môn Phiên dịch</span>
+      </h2>
+      <p class="section-lead en">
+        Delivering accurate terminology, diplomatic nuance, and composed delivery across public policy, corporate conferences, medical consultations, and international trade.
+      </p>
+      <p class="section-lead vi">
+        Đảm bảo độ chuẩn xác thuật ngữ chuyên ngành, sắc thái đối ngoại và phong thái tác nghiệp chuyên nghiệp trong đối thoại chính sách, hội nghị doanh nghiệp, y khoa và thương mại quốc tế.
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-tag">Policy &amp; Diplomacy</div>
+          <h3>
+            <span class="en">Government &amp; Bilateral Relations</span>
+            <span class="vi">Chính sách Công &amp; Đối ngoại</span>
+          </h3>
+          <p class="en">Meeting rapporteur and diplomatic liaison for U.S.–Vietnam policy dialogues with the National Assembly, Ministries, and Foreign Embassies.</p>
+          <p class="vi">Thư ký cuộc họp và hỗ trợ đối ngoại tại các phiên đối thoại chính sách Hoa Kỳ – Việt Nam với Quốc hội, các Bộ ngành và Đại sứ quán.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-tag">Booth SI &amp; Tech</div>
+          <h3>
+            <span class="en">Conferences, Culture &amp; AV Tech</span>
+            <span class="vi">Hội nghị, Văn hóa &amp; Công nghệ AV</span>
+          </h3>
+          <p class="en">Simultaneous cabin interpreting for municipal press conferences and consecutive interpreting for smart AV enterprise seminars.</p>
+          <p class="vi">Phiên dịch song song trong cabin cho họp báo cấp Sở và phiên dịch nối tiếp tại hội thảo giải pháp hội nghị thông minh.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-tag">Healthcare &amp; Legal</div>
+          <h3>
+            <span class="en">Clinical Medicine &amp; Law</span>
+            <span class="vi">Y khoa Lâm sàng &amp; Pháp lý</span>
+          </h3>
+          <p class="en">Medical consecutive interpreting at Ha Thanh &amp; Hong Ha Hospitals, aesthetic consultations, and legal sessions at Win-Win Law Firm.</p>
+          <p class="vi">Phiên dịch y khoa tại Bệnh viện Hà Thành, Bệnh viện Hồng Hà, tư vấn thẩm mỹ và phiên dịch pháp lý tại Văn phòng Luật Win-Win.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-tag">Trade &amp; Escort</div>
+          <h3>
+            <span class="en">Cross-Border B2B &amp; Factory Audits</span>
+            <span class="vi">Giao thương B2B &amp; Khảo sát Nhà máy</span>
+          </h3>
+          <p class="en">On-site business escort and RSI (MS Teams) for import-export negotiations in timber, stone, plastics, livestock, cosmetics, and fine art.</p>
+          <p class="vi">Phiên dịch tháp tùng và từ xa (MS Teams) cho đàm phán xuất nhập khẩu gỗ, đá, nhựa, bò giống, mỹ phẩm và giao lưu mỹ thuật.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In Action / Field Gallery Section -->
+  <section id="in-action" class="section-block alt-bg">
+    <div class="section-inner">
+      <div class="section-kicker">
+        <span class="en">Portfolio &amp; Field Documentation</span>
+        <span class="vi">Hồ sơ Tác nghiệp Thực tế</span>
+      </div>
+      <h2 class="section-heading">
+        <span class="en">In Action</span>
+        <span class="vi">Hình ảnh Thực tế</span>
+      </h2>
+      <p class="section-lead en">
+        Selected policy dialogues, interpreting assignments, diplomatic engagements, and on-site corporate escorts.
+      </p>
+      <p class="section-lead vi">
+        Một số dấu ấn tiêu biểu trong quá trình thực tập đối thoại chính sách, phiên dịch hội nghị, ngoại giao và tháp tùng doanh nghiệp.
+      </p>
+
+      <div class="gallery-grid">
+        <!-- Item 1: USABC Internship -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/usabc-internship.jpg" alt="US-ASEAN Business Council Internship" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>POLICY &amp; DIPLOMACY • VBM 2026</span>
+              <strong>US-ASEAN Business Council</strong>
+              <small>images/usabc-internship.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">POLICY &amp; DIPLOMACY • VBM 2026</div>
+            <h3>
+              <span class="en">USABC Internship — High-Level Policy Dialogue Secretary</span>
+              <span class="vi">Thực tập tại USABC — Thư ký Đối thoại Chính sách Cấp cao</span>
+            </h3>
+            <p class="en">Served as meeting secretary and rapporteur for policy dialogues between U.S. business delegations and the National Assembly, Ministry of Construction, State Bank of Vietnam, and Ministry of Health.</p>
+            <p class="vi">Đảm nhận vai trò thư ký tại các cuộc họp đối thoại chính sách giữa phái đoàn doanh nghiệp Hoa Kỳ với Quốc hội, Bộ Xây dựng, Ngân hàng Nhà nước và Bộ Y tế.</p>
+          </div>
+        </article>
+
+        <!-- Item 2: Hanoi Creative Design Festival -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/cabin-creative-festival.jpg" alt="Hanoi Creative Design Festival 2026" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>BOOTH SI • 2026</span>
+              <strong>Hanoi Creative Design Festival</strong>
+              <small>images/cabin-creative-festival.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">SIMULTANEOUS (SI)</div>
+            <h3>
+              <span class="en">Hanoi Creative Design Festival 2026 Press Conference</span>
+              <span class="vi">Họp báo Lễ hội Thiết kế Sáng tạo Hà Nội 2026</span>
+            </h3>
+            <p class="en">Booth simultaneous interpreting for the Hanoi Department of Culture, Sports and Tourism.</p>
+            <p class="vi">Phiên dịch song song trong cabin cho Sở Văn hóa, Thể thao &amp; Du lịch Hà Nội.</p>
+          </div>
+        </article>
+
+        <!-- Item 3: Quang Minh Smart Meeting Solution -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/workshop-quang-minh.jpg" alt="Quang Minh Smart Meeting Solution" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>TECH WORKSHOP • CI</span>
+              <strong>Quang Minh Smart Meeting Solution</strong>
+              <small>images/workshop-quang-minh.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">TECH &amp; AV SOLUTIONS</div>
+            <h3>
+              <span class="en">Smart Meeting Solutions Seminar — Quang Minh Company</span>
+              <span class="vi">Hội thảo Giải pháp Họp Thông minh — Công ty Quang Minh</span>
+            </h3>
+            <p class="en">Consecutive interpreting alongside regional representatives from AVer &amp; Audio-Technica.</p>
+            <p class="vi">Phiên dịch nối tiếp cùng đại diện hãng AVer &amp; Audio-Technica.</p>
+          </div>
+        </article>
+
+        <!-- Item 4: Embassy of Timor-Leste -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/embassy-timor-leste.jpg" alt="Embassy of Timor-Leste" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>DIPLOMATIC • CI</span>
+              <strong>Embassy of Timor-Leste</strong>
+              <small>images/embassy-timor-leste.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">DIPLOMACY &amp; LABOR</div>
+            <h3>
+              <span class="en">Embassy of Timor-Leste — Workforce &amp; Labor Cooperation</span>
+              <span class="vi">Đại sứ quán Đông Timor — Hợp tác Cung ứng Nhân lực</span>
+            </h3>
+            <p class="en">Bilateral consecutive interpreting on international labor supply and diplomatic cooperation.</p>
+            <p class="vi">Phiên dịch song phương về hợp tác cung ứng nguồn nhân lực quốc tế.</p>
+          </div>
+        </article>
+
+        <!-- Item 5: Clinical & Aesthetic Medicine -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/medical-aesthetics.jpg" alt="Clinical & Aesthetic Medicine" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>MEDICAL • CI</span>
+              <strong>Clinical &amp; Aesthetic Medicine</strong>
+              <small>images/medical-aesthetics.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">HEALTHCARE &amp; AESTHETICS</div>
+            <h3>
+              <span class="en">Clinical &amp; Medical Aesthetics Consultation (Dr. Hoang Cuong)</span>
+              <span class="vi">Tư vấn Y khoa &amp; Thẩm mỹ (Dr. Hoàng Cương)</span>
+            </h3>
+            <p class="en">Medical-grade consecutive interpreting between physicians and international clients at Ha Thanh &amp; Hong Ha Hospitals and Dr. Hoang Cuong Clinic.</p>
+            <p class="vi">Phiên dịch nối tiếp chuẩn y khoa giữa bác sĩ và khách hàng quốc tế tại Bệnh viện Hà Thành, Hồng Hà &amp; Phòng khám Dr. Hoàng Cương.</p>
+          </div>
+        </article>
+
+        <!-- Item 6: Fine Art & Paintings Exchange -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/fine-art-exchange.jpg" alt="Fine Art & Paintings Exchange" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>ARTS &amp; CULTURE • ESCORT</span>
+              <strong>Fine Art &amp; Paintings Exchange</strong>
+              <small>images/fine-art-exchange.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">FINE ARTS &amp; CURATION</div>
+            <h3>
+              <span class="en">Fine Art &amp; Curatorial Paintings Exchange</span>
+              <span class="vi">Giao lưu Mỹ thuật &amp; Giám tuyển Tranh</span>
+            </h3>
+            <p class="en">Escort interpreting facilitating curatorial discussions for international artists and art collectors.</p>
+            <p class="vi">Phiên dịch tháp tùng giao lưu chuyên môn cho nghệ sĩ và nhà sưu tầm quốc tế.</p>
+          </div>
+        </article>
+
+        <!-- Item 7: Timber Factory & Livestock Trade -->
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/timber-factory-escort.jpg" alt="Timber Factory & Livestock Trade" onerror="this.style.display='none'">
+            <div class="gallery-fallback">
+              <span>TRADE &amp; EXPORT • ESCORT &amp; RSI</span>
+              <strong>Timber Factory &amp; Livestock Trade</strong>
+              <small>images/timber-factory-escort.jpg</small>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <div class="gallery-kicker">IMPORT-EXPORT &amp; FACTORY ESCORT</div>
+            <h3>
+              <span class="en">Timber Factory Inspection &amp; Livestock Import-Export</span>
+              <span class="vi">Khảo sát Xưởng Gỗ &amp; Xuất nhập khẩu Bò giống</span>
+            </h3>
+            <p class="en">On-site factory inspection escort &amp; remote MS Teams interpreting for ICQ Vietnam livestock trade.</p>
+            <p class="vi">Tháp tùng đối tác tại xưởng gỗ &amp; dịch trực tuyến MS Teams cho ICQ Vietnam.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience" class="section-block">
+    <div class="section-inner">
+      <div class="section-kicker">
+        <span class="en">Background &amp; Credentials</span>
+        <span class="vi">Quá trình Công tác &amp; Đào tạo</span>
+      </div>
+      <h2 class="section-heading">
+        <span class="en">Experience &amp; Education</span>
+        <span class="vi">Kinh nghiệm &amp; Học vấn</span>
+      </h2>
+      <p class="section-lead en">
+        Combining policy dialogue support at the US-ASEAN Business Council with active freelance interpreting and formal academic training in Translation &amp; Interpreting.
+      </p>
+      <p class="section-lead vi">
+        Kết hợp kinh nghiệm thư ký đối thoại chính sách tại Hội đồng Kinh doanh Hoa Kỳ - ASEAN (USABC) cùng hoạt động phiên dịch tự do đa lĩnh vực và nền tảng đào tạo chuyên ngành Biên – Phiên dịch.
+      </p>
+
+      <div class="exp-stack">
+        <!-- Experience 1: USABC Internship (With Photo) -->
+        <div class="exp-card">
+          <div class="exp-thumb">
+            <img src="images/usabc-internship.jpg" alt="US-ASEAN Business Council Internship" onerror="this.parentElement.style.display='none'">
+          </div>
+          <div>
+            <div class="exp-header">
+              <div class="exp-title">
+                <span class="en">Intern — US-ASEAN Business Council (USABC)</span>
+                <span class="vi">Thực tập sinh — Hội đồng Kinh doanh Hoa Kỳ - ASEAN (USABC)</span>
+              </div>
+              <span class="exp-period">03/2026 – Present</span>
+            </div>
+            <div class="exp-subtitle">
+              <span class="en">Hanoi Office • 2026 Vietnam Business Mission (VBM)</span>
+              <span class="vi">Văn phòng Hà Nội • Phái đoàn Doanh nghiệp Hoa Kỳ (VBM 2026)</span>
+            </div>
+            <ul class="exp-bullets en">
+              <li>Served as <strong>meeting secretary and rapporteur</strong> for high-level policy dialogues between U.S. business delegations and Vietnamese government bodies, including the <strong>National Assembly</strong>, <strong>Ministry of Construction</strong>, <strong>State Bank of Vietnam</strong>, and <strong>Ministry of Health</strong>.</li>
+              <li>Compiled structured bilingual minutes, assisted with diplomatic briefing packets, and coordinated executive delegation logistics.</li>
+            </ul>
+            <ul class="exp-bullets vi">
+              <li>Đảm nhận vai trò <strong>thư ký cuộc họp (Rapporteur)</strong>, ghi chép và tổng hợp biên bản làm việc tại các phiên đối thoại chính sách cấp cao giữa phái đoàn doanh nghiệp Hoa Kỳ với <strong>Quốc hội</strong>, <strong>Bộ Xây dựng</strong>, <strong>Ngân hàng Nhà nước</strong> và <strong>Bộ Y tế</strong>.</li>
+              <li>Hỗ trợ chuẩn bị tài liệu đối ngoại song ngữ Anh – Việt và điều phối hậu cần cho các đoàn doanh nghiệp thành viên Hoa Kỳ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experience 2: Freelance Interpreter -->
+        <div class="exp-card text-only">
+          <div>
+            <div class="exp-header">
+              <div class="exp-title">
+                <span class="en">Freelance Conference &amp; Business Interpreter</span>
+                <span class="vi">Phiên dịch viên Tự do (Song song, Nối tiếp &amp; Tháp tùng)</span>
+              </div>
+              <span class="exp-period">2024 – Present</span>
+            </div>
+            <div class="exp-subtitle">
+              <span class="en">Hanoi &amp; Remote International (English • Vietnamese • Chinese)</span>
+              <span class="vi">Hà Nội &amp; Trực tuyến Quốc tế (Anh • Việt • Trung)</span>
+            </div>
+            <ul class="exp-bullets en">
+              <li><strong>Simultaneous (SI):</strong> Press conference for the Hanoi Creative Design Festival 2026, organized by the Hanoi Department of Culture, Sports and Tourism.</li>
+              <li><strong>Diplomatic &amp; Legal (CI):</strong> Bilateral sessions at the Embassy of Myanmar, Embassy of Timor-Leste, and legal consultations at Win-Win Law Firm.</li>
+              <li><strong>Tech &amp; Healthcare (CI):</strong> Smart conference solutions seminar at Quang Minh Company (AVer &amp; Audio-Technica) and clinical consultations at Ha Thanh Hospital, Hong Ha Hospital, and Dr. Hoang Cuong Clinic.</li>
+              <li><strong>Corporate Escort &amp; RSI:</strong> Accompanied business delegations on import-export projects covering timber, stone, plastics, paintings, cosmetics, and breeding cattle (ICQ Vietnam).</li>
+            </ul>
+            <ul class="exp-bullets vi">
+              <li><strong>Phiên dịch Song song (SI):</strong> Họp báo ra mắt Lễ hội Thiết kế Sáng tạo Hà Nội 2026 do Sở Văn hóa, Thể thao và Du lịch tổ chức.</li>
+              <li><strong>Ngoại giao &amp; Pháp lý (CI):</strong> Đại sứ quán Myanmar, Đại sứ quán Đông Timor và Văn phòng Luật Win-Win.</li>
+              <li><strong>Công nghệ &amp; Y khoa (CI):</strong> Hội thảo Giải pháp họp thông minh của Công ty Quang Minh (AVer &amp; Audio-Technica); tư vấn y khoa tại Bệnh viện Hà Thành, Bệnh viện Hồng Hà và Phòng khám Thẩm mỹ Dr. Hoàng Cương.</li>
+              <li><strong>Phiên dịch Tháp tùng &amp; RSI:</strong> Tháp tùng doanh nghiệp đàm phán xuất nhập khẩu gỗ, đá, nhựa, tranh mỹ thuật, mỹ phẩm và bò giống (ICQ Vietnam).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education: Hanoi University -->
+        <div class="exp-card text-only">
+          <div>
+            <div class="exp-header">
+              <div class="exp-title">
+                <span class="en">B.A. in English Language — Hanoi University (HANU)</span>
+                <span class="vi">Cử nhân Ngôn ngữ Anh — Trường Đại học Hà Nội (HANU)</span>
+              </div>
+              <span class="exp-period">2023 – 2027</span>
+            </div>
+            <div class="exp-subtitle">
+              <span class="en">English Department • Specialization in Translation &amp; Interpreting</span>
+              <span class="vi">Khoa Tiếng Anh • Chuyên ngành Biên – Phiên dịch</span>
+            </div>
+            <ul class="exp-bullets en">
+              <li><strong>Languages:</strong> English Proficiency Level C1 (IELTS 7.0) • Chinese Proficiency Level B1 (HSK 4).</li>
+              <li><strong>Recognition:</strong> Most Favorite Contestant at the Grand Finale of <em>The Consecutive Challenge</em> interpreting competition (May 2026).</li>
+              <li><strong>Academic Research:</strong> Faculty Research Assistant on AI effectiveness in higher education &amp; Lead Researcher on collaborative group work.</li>
+            </ul>
+            <ul class="exp-bullets vi">
+              <li><strong>Năng lực Ngoại ngữ:</strong> Tiếng Anh bậc C1 (IELTS 7.0) • Tiếng Trung Quốc bậc B1 (HSK 4).</li>
+              <li><strong>Thành tích:</strong> Giải <em>Thí sinh được yêu thích nhất (Most Favorite Contestant)</em> tại Chung kết cuộc thi Phiên dịch <em>The Consecutive Challenge</em> (05/2026).</li>
+              <li><strong>Nghiên cứu Khoa học:</strong> Trợ lý nghiên cứu cấp Khoa về ứng dụng AI trong giáo dục đại học &amp; Chủ nhiệm đề tài nghiên cứu hiệu quả làm việc nhóm.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><strong>Đặng Hải Yến (Dang Hai Yen)</strong> — Conference &amp; Business Interpreter</p>
+    <p style="margin-top: 6px; font-size: 13px;">Hanoi, Vietnam • +84 334 791 260 • inniedang005@gmail.com</p>
+  </footer>
+
+  <script>
+    function switchLanguage(lang) {
+      document.body.classList.remove('lang-en', 'lang-vi');
+      document.body.classList.add('lang-' + lang);
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    }
+  </script>
+</body>
+</html>
