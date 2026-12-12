@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặng Hải Yến — Conference & Freelance Interpreter Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        gold: {
+                            500: '#b45309',
+                            600: '#92400e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .lang-vi { display: none; }
+        body.vi-mode .lang-en { display: none; }
+        body.vi-mode .lang-vi { display: inline; }
+        body.vi-mode .lang-vi-block { display: block; }
+        body.vi-mode .lang-en-block { display: none; }
+        .lang-vi-block { display: none; }
+        .lang-en-block { display: block; }
+        body.vi-mode .lang-vi-flex { display: flex; }
+        body.vi-mode .lang-en-flex { display: none; }
+        .lang-vi-flex { display: none; }
+        .lang-en-flex { display: flex; }
+    </style>
+</head>
+<body class="antialiased selection:bg-slate-800 selection:text-white">
+
+    <!-- Top Language Banner & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="bg-slate-900 text-slate-300 text-xs py-1.5 px-4">
+            <div class="max-w-5xl mx-auto flex justify-between items-center">
+                <span>Welcome · Chào mừng — Select your preferred viewing language:</span>
+                <div class="flex items-center space-x-2">
+                    <button onclick="setLanguage('en')" id="btn-top-en" class="font-semibold text-white underline underline-offset-4 cursor-pointer">English</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="setLanguage('vi')" id="btn-top-vi" class="hover:text-white transition cursor-pointer">Tiếng Việt</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-lg bg-slate-900 text-white font-serif font-bold text-lg flex items-center justify-center tracking-wider group-hover:bg-amber-700 transition">
+                    HY
+                </div>
+                <div>
+                    <div class="font-bold text-slate-900 leading-tight">
+                        <span class="lang-en">Dang Hai Yen</span>
+                        <span class="lang-vi">Đặng Hải Yến</span>
+                    </div>
+                    <div class="text-xs text-slate-500 font-medium">
+                        <span class="lang-en">Simultaneous & Consecutive Interpreter</span>
+                        <span class="lang-vi">Phiên dịch viên Song song & Nối tiếp</span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                <a href="#domains" class="hover:text-slate-900 transition">
+                    <span class="lang-en">Specializations</span>
+                    <span class="lang-vi">Lĩnh vực chuyên môn</span>
+                </a>
+                <a href="#career" class="hover:text-slate-900 transition">
+                    <span class="lang-en">Experience & Education</span>
+                    <span class="lang-vi">Kinh nghiệm & Học vấn</span>
+                </a>
+                <div class="flex items-center bg-slate-100 rounded-full p-1 border border-slate-200">
+                    <button onclick="setLanguage('en')" id="btn-nav-en" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer">English</button>
+                    <button onclick="setLanguage('vi')" id="btn-nav-vi" class="px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">Tiếng Việt</button>
+                </div>
+            </div>
+
+            <!-- Mobile Language Toggle -->
+            <div class="flex md:hidden items-center bg-slate-100 rounded-full p-1 border border-slate-200">
+                <button onclick="setLanguage('en')" id="btn-mob-en" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-sm">EN</button>
+                <button onclick="setLanguage('vi')" id="btn-mob-vi" class="px-2.5 py-1 rounded-full text-xs font-semibold text-slate-600">VI</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-20">
+        <section class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 shadow-sm">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold uppercase tracking-wider mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                <span class="lang-en">Freelance Interpreter · Simultaneous · Consecutive · Escort</span>
+                <span class="lang-vi">Phiên dịch viên Tự do · Song song · Nối tiếp · Tháp tùng</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+                <span class="lang-en">Dang Hai Yen <span class="text-slate-400 font-normal text-2xl sm:text-3xl">(Đặng Hải Yến)</span></span>
+                <span class="lang-vi">Đặng Hải Yến <span class="text-slate-400 font-normal text-2xl sm:text-3xl">(Dang Hai Yen)</span></span>
+            </h1>
+
+            <p class="text-lg sm:text-xl font-medium text-amber-800 mb-6">
+                <span class="lang-en">Bridging Languages, Cultures, and Commerce across Diplomacy, Healthcare, Legal & International Trade</span>
+                <span class="lang-vi">Kết nối Ngôn ngữ, Văn hóa và Thương mại trong Ngoại giao, Y tế, Pháp lý & Xuất nhập khẩu</span>
+            </p>
+
+            <div class="space-y-4 text-slate-600 leading-relaxed max-w-3xl mb-10">
+                <p class="lang-en-block">
+                    Dedicated interpreter specializing in <strong>Simultaneous (SI)</strong>, <strong>Consecutive (CI)</strong>, and <strong>Escort Interpretation</strong> across English, Vietnamese, and Chinese. Experienced in high-visibility cultural press conferences, diplomatic missions, medical consultations, legal proceedings, and cross-border B2B trade delegations.
+                </p>
+                <p class="lang-vi-block">
+                    Phiên dịch viên chuyên nghiệp cung cấp dịch vụ <strong>Phiên dịch Song song (SI)</strong>, <strong>Phiên dịch Nối tiếp (CI)</strong> và <strong>Phiên dịch Tháp tùng</strong> giữa tiếng Việt, tiếng Anh và tiếng Trung. Giàu kinh nghiệm thực chiến tại các họp báo văn hóa quy mô lớn, cơ quan ngoại giao, bệnh viện, văn phòng luật và các đoàn xúc tiến thương mại xuất nhập khẩu quốc tế.
+                </p>
+            </div>
+
+            <!-- Contact & Quick Info Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-slate-100">
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                        <span class="lang-en">Location & Availability</span>
+                        <span class="lang-vi">Địa điểm & Sẵn sàng công tác</span>
+                    </div>
+                    <div class="text-sm font-medium text-slate-900">
+                        <span class="lang-en">Based in Hanoi, Vietnam · Available Nationwide & Remote</span>
+                        <span class="lang-vi">Làm việc tại Hà Nội · Sẵn sàng đi công tác & Dịch từ xa</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                        <span class="lang-en">Phone / Zalo</span>
+                        <span class="lang-vi">Điện thoại / Zalo</span>
+                    </div>
+                    <a href="tel:+84334791260" class="text-sm font-semibold text-slate-900 hover:text-amber-700 transition">
+                        +84 334 791 260
+                    </a>
+                </div>
+
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                        <span class="lang-en">Direct Email</span>
+                        <span class="lang-vi">Email trực tiếp</span>
+                    </div>
+                    <a href="mailto:inniedang005@gmail.com" class="text-sm font-semibold text-slate-900 hover:text-amber-700 transition">
+                        inniedang005@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-3">
+                <a href="mailto:inniedang005@gmail.com?subject=Interpreting%20Inquiry%20-%20Dang%20Hai%20Yen" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition">
+                    <span class="lang-en">Book an Assignment / Email Me</span>
+                    <span class="lang-vi">Liên hệ Đặt lịch Phiên dịch</span>
+                </a>
+                <a href="https://zalo.me/84334791260" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
+                    <span class="lang-en">Connect via Zalo (+84 334 791 260)</span>
+                    <span class="lang-vi">Nhắn tin qua Zalo (+84 334 791 260)</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Core Competencies 3-Column Bar -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+                    <span class="lang-en">Working Languages</span>
+                    <span class="lang-vi">Ngôn ngữ làm việc</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    <span class="lang-en"><strong>Vietnamese</strong> (Native) ↔ <strong>English</strong> (C1 / IELTS 7.0) & <strong>Chinese</strong> (B1 / HSK 4)</span>
+                    <span class="lang-vi"><strong>Tiếng Việt</strong> (Bản ngữ) ↔ <strong>Tiếng Anh</strong> (C1 / IELTS 7.0) & <strong>Tiếng Trung</strong> (B1 / HSK 4)</span>
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+                    <span class="lang-en">Interpreting Modes</span>
+                    <span class="lang-vi">Hình thức phiên dịch</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    <span class="lang-en">Simultaneous (SI), Consecutive (CI), Business Escort & Bilateral Meeting Interpreting</span>
+                    <span class="lang-vi">Phiên dịch Song song (SI), Phiên dịch Nối tiếp (CI), Phiên dịch Tháp tùng & Đàm phán song phương</span>
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+                    <span class="lang-en">Academic Foundation</span>
+                    <span class="lang-vi">Nền tảng đào tạo</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    <span class="lang-en">B.A. Candidate in English Language (Translation & Interpreting), Hanoi University</span>
+                    <span class="lang-vi">Cử nhân Ngôn ngữ Anh (Chuyên ngành Biên Phiên dịch), Trường Đại học Hà Nội</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Domain Expertise Navigator -->
+        <section id="domains" class="mt-16">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                    <span class="lang-en">Domain Expertise</span>
+                    <span class="lang-vi">Chuyên môn theo Lĩnh vực</span>
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                    <span class="lang-en">Explore Relevant Experience by Sector</span>
+                    <span class="lang-vi">Kinh nghiệm Thực tiễn theo Từng Chuyên ngành</span>
+                </h2>
+                <p class="text-sm text-slate-500 mt-2">
+                    <span class="lang-en">Click a sector below to jump directly to its assignments, or scroll down to view all.</span>
+                    <span class="lang-vi">Chọn một lĩnh vực bên dưới để chuyển nhanh đến các dự án tương ứng, hoặc cuộn xuống để xem toàn bộ.</span>
+                </p>
+            </div>
+
+            <!-- 4 Quick Jump Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <a href="#spec-01" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-900 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 group-hover:text-amber-700 transition">01</div>
+                        <h3 class="font-bold text-slate-900 mt-1">
+                            <span class="lang-en">Diplomacy, Culture & Public Events</span>
+                            <span class="lang-vi">Ngoại giao, Văn hóa & Sự kiện Công chúng</span>
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        <span class="lang-en">Hanoi Dept. of Culture & Sports, Embassy of Myanmar, Embassy of Timor-Leste</span>
+                        <span class="lang-vi">Sở Văn hóa, Thể thao & Du lịch Hà Nội, ĐSQ Myanmar, ĐSQ Đông Timor</span>
+                    </p>
+                </a>
+
+                <a href="#spec-02" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-900 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 group-hover:text-amber-700 transition">02</div>
+                        <h3 class="font-bold text-slate-900 mt-1">
+                            <span class="lang-en">Healthcare & Clinical Medicine</span>
+                            <span class="lang-vi">Y tế & Khám chữa bệnh</span>
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        <span class="lang-en">Ha Thanh Hospital, Hong Ha Hospital</span>
+                        <span class="lang-vi">Bệnh viện Hà Thành, Bệnh viện Hồng Hà</span>
+                    </p>
+                </a>
+
+                <a href="#spec-03" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-900 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 group-hover:text-amber-700 transition">03</div>
+                        <h3 class="font-bold text-slate-900 mt-1">
+                            <span class="lang-en">Legal Services & Smart Tech Solutions</span>
+                            <span class="lang-vi">Pháp lý & Giải pháp Công nghệ</span>
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        <span class="lang-en">Win-Win Law Firm, Quang Minh Company (Smart Conference Solutions)</span>
+                        <span class="lang-vi">Văn phòng Luật Win-Win, Công ty Quang Minh (Giải pháp họp thông minh)</span>
+                    </p>
+                </a>
+
+                <a href="#spec-04" class="group bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-900 transition shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 group-hover:text-amber-700 transition">04</div>
+                        <h3 class="font-bold text-slate-900 mt-1">
+                            <span class="lang-en">International Trade, Import–Export & Commerce</span>
+                            <span class="lang-vi">Thương mại Quốc tế & Xuất – Nhập khẩu</span>
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        <span class="lang-en">Timber, Stone, Plastics, Fine Art Paintings, Cosmetics, Breeding Cattle</span>
+                        <span class="lang-vi">Gỗ, Đá, Nhựa, Tranh nghệ thuật, Mỹ phẩm, Bò giống</span>
+                    </p>
+                </a>
+            </div>
+
+            <!-- Detailed Specialization Sections -->
+            <div class="space-y-10">
+
+                <!-- Specialization 01 -->
+                <article id="spec-01" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-24">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Specialization 01</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                                <span class="lang-en">Diplomacy, Culture & Public Events</span>
+                                <span class="lang-vi">Ngoại giao, Văn hóa & Sự kiện Công chúng</span>
+                            </h3>
+                        </div>
+                        <a href="#domains" class="text-xs font-medium text-slate-500 hover:text-slate-900">↑ Back to Domains</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-900 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Hanoi Creative Design Festival 2026 — Launch Press Conference</span>
+                                    <span class="lang-vi">Họp báo Ra mắt Lễ hội Thiết kế Sáng tạo Hà Nội 2026</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">Hanoi, 2026 · Simultaneous (SI)</span>
+                                    <span class="lang-vi">Hà Nội, 2026 · Phiên dịch Song song (SI)</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Organized by the Hanoi Department of Culture, Sports and Tourism. Delivered real-time simultaneous interpretation for officials, creative directors, international delegates, and press representatives.</span>
+                                <span class="lang-vi">Do Sở Văn hóa, Thể thao và Du lịch Hà Nội tổ chức. Đảm nhiệm phiên dịch song song (cabin) phục vụ lãnh đạo sở, các giám đốc sáng tạo, đại biểu quốc tế và cơ quan báo chí.</span>
+                            </p>
+                        </div>
+
+                        <div class="border-l-2 border-slate-300 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Diplomatic & Bilateral Engagements — Embassy of Myanmar & Embassy of Timor-Leste</span>
+                                    <span class="lang-vi">Hoạt động Ngoại giao & Song phương — Đại sứ quán Myanmar & Đại sứ quán Đông Timor</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">Hanoi · Consecutive (CI)</span>
+                                    <span class="lang-vi">Hà Nội · Phiên dịch Nối tiếp (CI)</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Provided consecutive interpretation adhering to diplomatic protocol during official meetings and institutional exchanges at both embassies in Hanoi.</span>
+                                <span class="lang-vi">Cung cấp dịch vụ phiên dịch nối tiếp chuẩn mực lễ tân ngoại giao trong các buổi làm việc và trao đổi chính thức tại hai đại sứ quán ở Hà Nội.</span>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Specialization 02 -->
+                <article id="spec-02" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-24">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Specialization 02</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                                <span class="lang-en">Healthcare & Clinical Medicine</span>
+                                <span class="lang-vi">Y tế & Khám chữa bệnh</span>
+                            </h3>
+                        </div>
+                        <a href="#domains" class="text-xs font-medium text-slate-500 hover:text-slate-900">↑ Back to Domains</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-900 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Medical & Clinical Interpreting — Ha Thanh Hospital & Hong Ha Hospital</span>
+                                    <span class="lang-vi">Phiên dịch Y khoa — Bệnh viện Đa khoa Hà Thành & Bệnh viện Đa khoa Hồng Hà</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">Hanoi · Consecutive (CI)</span>
+                                    <span class="lang-vi">Hà Nội · Phiên dịch Nối tiếp (CI)</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Facilitated accurate doctor–patient communication, clinical consultations, diagnostic explanations, and treatment protocols with strict confidentiality and medical terminology precision.</span>
+                                <span class="lang-vi">Hỗ trợ giao tiếp chính xác giữa bác sĩ và bệnh nhân quốc tế trong quá trình thăm khám, giải thích kết quả chẩn đoán và phác đồ điều trị với độ chuẩn xác cao về thuật ngữ y khoa và bảo mật thông tin.</span>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Specialization 03 -->
+                <article id="spec-03" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-24">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Specialization 03</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                                <span class="lang-en">Legal Services & Smart Conference Technology</span>
+                                <span class="lang-vi">Pháp lý & Giải pháp Công nghệ Hội nghị</span>
+                            </h3>
+                        </div>
+                        <a href="#domains" class="text-xs font-medium text-slate-500 hover:text-slate-900">↑ Back to Domains</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-900 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Legal Consultation Interpreting — Win-Win Law Firm</span>
+                                    <span class="lang-vi">Phiên dịch Tư vấn Pháp lý — Văn phòng Luật Win-Win</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">Hanoi · Consecutive (CI)</span>
+                                    <span class="lang-vi">Hà Nội · Phiên dịch Nối tiếp (CI)</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Interpreted legal consultations, contract reviews, and regulatory compliance briefings between Vietnamese attorneys and foreign clients.</span>
+                                <span class="lang-vi">Phiên dịch các buổi tư vấn pháp luật, rà soát hợp đồng và giải đáp quy định pháp lý giữa luật sư Việt Nam và khách hàng nước ngoài.</span>
+                            </p>
+                        </div>
+
+                        <div class="border-l-2 border-slate-300 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Smart Conference Solutions Seminar — Quang Minh Company</span>
+                                    <span class="lang-vi">Hội thảo Giải pháp Họp Thông minh — Công ty Quang Minh</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">Hanoi · Consecutive (CI)</span>
+                                    <span class="lang-vi">Hà Nội · Phiên dịch Nối tiếp (CI)</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Delivered technical consecutive interpretation covering AV hardware integration, enterprise video conferencing systems, and digital collaboration workflows.</span>
+                                <span class="lang-vi">Phiên dịch chuyên sâu về tích hợp thiết bị nghe nhìn (AV), hệ thống hội nghị truyền hình doanh nghiệp và giải pháp cộng tác số.</span>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Specialization 04 -->
+                <article id="spec-04" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-24">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Specialization 04</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                                <span class="lang-en">International Trade, Import–Export & B2B Delegations</span>
+                                <span class="lang-vi">Thương mại Quốc tế, Xuất – Nhập khẩu & Xúc tiến B2B</span>
+                            </h3>
+                        </div>
+                        <a href="#domains" class="text-xs font-medium text-slate-500 hover:text-slate-900">↑ Back to Domains</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-900 pl-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-slate-900">
+                                    <span class="lang-en">Cross-Border Import & Export Business Escort Interpreting</span>
+                                    <span class="lang-vi">Phiên dịch Tháp tùng Doanh nghiệp Xuất – Nhập khẩu Đa ngành</span>
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                                    <span class="lang-en">2024 – Present · Escort & CI</span>
+                                    <span class="lang-vi">2024 – Nay · Tháp tùng & Nối tiếp</span>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                <span class="lang-en">Accompanied domestic and international enterprises during factory visits, commercial negotiations, and trade matching across diverse commodities:</span>
+                                <span class="lang-vi">Tháp tùng các doanh nghiệp trong nước và quốc tế trong quá trình khảo sát nhà máy, đàm phán thương mại và kết nối giao thương thuộc nhiều nhóm ngành hàng:</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Timber & Wood Products</span>
+                                    <span class="lang-vi">Gỗ & Lâm sản</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Natural Stone & Materials</span>
+                                    <span class="lang-vi">Đá & Vật liệu</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Industrial Plastics</span>
+                                    <span class="lang-vi">Nhựa công nghiệp</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Fine Art & Paintings</span>
+                                    <span class="lang-vi">Tranh nghệ thuật</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Cosmetics & Personal Care</span>
+                                    <span class="lang-vi">Mỹ phẩm</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-medium">
+                                    <span class="lang-en">Agribusiness & Breeding Cattle</span>
+                                    <span class="lang-vi">Nông nghiệp & Bò giống</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Career & Education Section -->
+        <section id="career" class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 scroll-mt-24">
+            <!-- Work History -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                    <span class="lang-en">Career Background</span>
+                    <span class="lang-vi">Lịch sử Nghề nghiệp</span>
+                </span>
+                <h2 class="font-serif text-2xl font-bold text-slate-900 mt-1 mb-6">
+                    <span class="lang-en">Work Experience</span>
+                    <span class="lang-vi">Kinh nghiệm Làm việc</span>
+                </h2>
+
+                <div class="border-l-2 border-slate-900 pl-5 space-y-2">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                        <span class="lang-en">2024 – Present</span>
+                        <span class="lang-vi">2024 – Nay</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">
+                        <span class="lang-en">Freelance Interpreter</span>
+                        <span class="lang-vi">Phiên dịch viên Tự do</span>
+                    </h3>
+                    <div class="text-sm font-medium text-slate-500">
+                        <span class="lang-en">Hanoi, Vietnam</span>
+                        <span class="lang-vi">Hà Nội, Việt Nam</span>
+                    </div>
+                    <p class="text-sm text-slate-600 pt-2 leading-relaxed">
+                        <span class="lang-en">Delivering Simultaneous (SI), Consecutive (CI), and Escort interpreting across government cultural press conferences, diplomatic missions, hospitals, law firms, tech seminars, and international import-export negotiations.</span>
+                        <span class="lang-vi">Cung cấp dịch vụ Phiên dịch Song song (SI), Nối tiếp (CI) và Tháp tùng cho các họp báo văn hóa cấp Sở, cơ quan ngoại giao, bệnh viện, văn phòng luật, hội thảo công nghệ và các thương vụ xuất nhập khẩu quốc tế.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Academic Credentials -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+                    <span class="lang-en">Academic Credentials</span>
+                    <span class="lang-vi">Nền tảng Học thuật</span>
+                </span>
+                <h2 class="font-serif text-2xl font-bold text-slate-900 mt-1 mb-6">
+                    <span class="lang-en">Education & Certifications</span>
+                    <span class="lang-vi">Học vấn & Chứng chỉ</span>
+                </h2>
+
+                <div class="border-l-2 border-slate-900 pl-5 space-y-2">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">2023 – 2027</div>
+                    <h3 class="font-bold text-lg text-slate-900">
+                        <span class="lang-en">Hanoi University (HANU)</span>
+                        <span class="lang-vi">Trường Đại học Hà Nội (HANU)</span>
+                    </h3>
+                    <div class="text-sm font-medium text-slate-700">
+                        <span class="lang-en">Major: English Language · Specialization: Translation and Interpreting</span>
+                        <span class="lang-vi">Ngành Ngôn ngữ Anh · Chuyên ngành Biên Phiên dịch</span>
+                    </div>
+                    <ul class="text-sm text-slate-600 pt-3 space-y-1.5 list-disc list-inside">
+                        <li>
+                            <span class="lang-en"><strong>English Proficiency:</strong> Level C1 (IELTS 7.0)</span>
+                            <span class="lang-vi"><strong>Tiếng Anh:</strong> Trình độ C1 (IELTS 7.0)</span>
+                        </li>
+                        <li>
+                            <span class="lang-en"><strong>Chinese Proficiency:</strong> Level B1 (HSK 4)</span>
+                            <span class="lang-vi"><strong>Tiếng Trung Quốc:</strong> Trình độ B1 (HSK 4)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer CTA -->
+        <footer class="mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div>
+                <span class="font-semibold text-slate-900">Đặng Hải Yến (Dang Hai Yen)</span> · Hanoi, Vietnam
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="tel:+84334791260" class="hover:text-slate-900 transition">+84 334 791 260</a>
+                <a href="mailto:inniedang005@gmail.com" class="hover:text-slate-900 transition">inniedang005@gmail.com</a>
+                <a href="#top" class="font-medium text-slate-900 hover:text-amber-700 transition">↑ Top</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        function setLanguage(lang) {
+            const body = document.body;
+            const activeClasses = ['bg-white', 'text-slate-900', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-600'];
+
+            if (lang === 'vi') {
+                body.classList.add('vi-mode');
+                document.documentElement.lang = 'vi';
+
+                // Top bar buttons
+                document.getElementById('btn-top-vi').classList.add('font-semibold', 'text-white', 'underline', 'underline-offset-4');
+                document.getElementById('btn-top-en').classList.remove('font-semibold', 'text-white', 'underline', 'underline-offset-4');
+
+                // Nav buttons
+                document.getElementById('btn-nav-vi').classList.add(...activeClasses);
+                document.getElementById('btn-nav-vi').classList.remove(...inactiveClasses);
+                document.getElementById('btn-nav-en').classList.remove(...activeClasses);
+                document.getElementById('btn-nav-en').classList.add(...inactiveClasses);
+
+                // Mobile buttons
+                document.getElementById('btn-mob-vi').classList.add(...activeClasses);
+                document.getElementById('btn-mob-vi').classList.remove(...inactiveClasses);
+                document.getElementById('btn-mob-en').classList.remove(...activeClasses);
+                document.getElementById('btn-mob-en').classList.add(...inactiveClasses);
+            } else {
+                body.classList.remove('vi-mode');
+                document.documentElement.lang = 'en';
+
+                // Top bar buttons
+                document.getElementById('btn-top-en').classList.add('font-semibold', 'text-white', 'underline', 'underline-offset-4');
+                document.getElementById('btn-top-vi').classList.remove('font-semibold', 'text-white', 'underline', 'underline-offset-4');
+
+                // Nav buttons
+                document.getElementById('btn-nav-en').classList.add(...activeClasses);
+                document.getElementById('btn-nav-en').classList.remove(...inactiveClasses);
+                document.getElementById('btn-nav-vi').classList.remove(...activeClasses);
+                document.getElementById('btn-nav-vi').classList.add(...inactiveClasses);
+
+                // Mobile buttons
+                document.getElementById('btn-mob-en').classList.add(...activeClasses);
+                document.getElementById('btn-mob-en').classList.remove(...inactiveClasses);
+                document.getElementById('btn-mob-vi').classList.remove(...activeClasses);
+                document.getElementById('btn-mob-vi').classList.add(...inactiveClasses);
+            }
+        }
+    </script>
+</body>
+</html>
